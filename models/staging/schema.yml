@@ -1,0 +1,163 @@
+
+version: 2
+
+models:
+
+  # STG SALES TRANSACTIONS
+
+  - name: stg_sales_transactions
+    description: >
+      Standardized sales transaction data. Source data may contain
+      multiple versions of the same sales_id due to corrections
+      and late-arriving updates. Deduplication is handled in INT.
+
+    columns:
+
+      - name: sales_id
+        description: "Unique identifier of sales transaction. May occur multiple times in STG due to versioning."
+        data_tests:
+          - not_null
+
+      - name: sales_month
+        description: "Month of the sales transaction, stored as a date."
+
+      - name: market_code
+        description: "Market associated with the transaction: DE, FR or JP."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['DE', 'FR', 'JP']
+
+      - name: geography_id
+        description: "Identifier linking the transaction to the geography master."
+
+      - name: product_id
+        description: "Identifier linking the transaction to the product master. May be missing or invalid."
+
+      - name: units
+        description: "Number of units sold. Negative values represent returns."
+
+      - name: net_sales_local
+        description: "Net sales amount in the local market currency."
+
+      - name: currency_code
+        description: "Currency used for the transaction: EUR or JPY."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['EUR', 'JPY']
+
+      - name: loaded_at
+        description: "Date when the source transaction version was loaded."
+        data_tests:
+          - not_null
+
+  # STG CRM INTERACTIONS
+
+  - name: stg_crm_interactions
+    description: >
+      Standardized CRM interaction data. Each record represents
+      an individual CRM interaction.
+
+    columns:
+
+      - name: interaction_id
+        description: "Unique identifier of the CRM interaction."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: interaction_date
+        description: "Date when the CRM interaction took place."
+        data_tests:
+          - not_null
+
+      - name: market_code
+        description: "Market associated with the CRM interaction: DE, FR or JP."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['DE', 'FR', 'JP']
+
+      - name: geography_id
+        description: "Identifier linking the interaction to the geography master."
+
+      - name: product_id
+        description: "Product associated with the interaction. May contain UNKNOWN."
+
+      - name: hcp_id
+        description: "Identifier of the healthcare professional."
+
+      - name: channel
+        description: "Channel used for the CRM interaction."
+
+      - name: interaction_status
+        description: "Status of the CRM interaction, including Completed."
+
+  # STG PRODUCTS
+
+  - name: stg_products
+    description: >
+      Standardized product master data containing product attributes.
+
+    columns:
+
+      - name: product_id
+        description: "Unique identifier of the product."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        description: "Name of the product."
+        data_tests:
+          - not_null
+
+      - name: therapeutic_area
+        description: "Therapeutic area associated with the product."
+
+      - name: brand_family
+        description: "Brand family associated with the product."
+
+      - name: launch_year
+        description: "Year in which the product was launched."
+
+  # STG GEOGRAPHIES
+
+  - name: stg_geographies
+    description: >
+      Standardized geography master data containing market,
+      region and territory information.
+
+    columns:
+
+      - name: geography_id
+        description: "Unique identifier of the geography."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: market_code
+        description: "Market associated with the geography: DE, FR or JP."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['DE', 'FR', 'JP']
+
+      - name: region_name
+        description: "Name of the region."
+
+      - name: territory_name
+        description: "Name of the territory."
+
+      - name: currency_code
+        description: "Local currency associated with the geography."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['EUR', 'JPY']
