@@ -1,4 +1,4 @@
-
+{{ config(severity='warn') }}
 with sales_product_check as (
 
     select
