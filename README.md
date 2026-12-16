@@ -80,14 +80,17 @@ Models:
 
 The MARTS layer contains three tables used for the business analysis.
 
-Models
-| `mart_sales_performance`
+Models:
+
+- `mart_sales_performance`
 Description: Sales development by month, market and product
 Grain: Month, market, currency, product
-| `mart_product_yoy_growth`
+
+- `mart_product_yoy_growth`
 Description: Annual unit growth by product and market
 Grain: Year, market, product
-| `mart_crm_sales_performance`
+
+- `mart_crm_sales_performance`
 Description: Completed CRM interactions compared with sales
 Grain: Month, market, product
 
@@ -146,9 +149,11 @@ The tests cover:
 
 The latest full test run returned:
 
+```text
 PASS = 36
 WARN = 1
 ERROR = 0
+```
 
 The warning comes from the master data reference validation. It is intentional.
 
