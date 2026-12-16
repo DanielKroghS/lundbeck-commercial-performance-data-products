@@ -19,7 +19,7 @@ The solution was built using Snowflake, dbt Cloud and GitHub.
 
 The project is split into four layers: RAW, STAGING, INTERMEDIATE and MARTS.
 
-
+```text
 RAW
  |
  v
@@ -33,7 +33,7 @@ MARTS
  |
  v
 Business analysis
-
+```
 ### RAW
 
 The RAW layer contains the four source tables as loaded into Snowflake:
@@ -117,6 +117,8 @@ Sales are reported in their original currencies:
 - France: EUR
 - Japan: JPY
 
+No FX rate data was provided as part of the case. Therefore, local-currency sales are kept in their original currencies and are not aggregated across markets.
+
 ### CRM interactions
 
 Only interactions with status `COMPLETED` are included in the CRM performance model.
@@ -149,7 +151,7 @@ WARN = 1
 ERROR = 0
 
 The warning comes from the master data reference validation. It is intentional.
-)
+
 ## Business Analysis
 
 ### 1. Sales development
@@ -178,7 +180,6 @@ The YoY analysis compares 2025 with 2024.
 
 Examples of products with the highest percentage growth:
 
-| Market | Product | Change in units | Growth |
 Market: Germany, Product: P0488
 - Change in units: +3,868
 - Growth: +48.65%
@@ -211,7 +212,6 @@ Both percentage growth and the absolute change in units are included in the anal
 
 Completed CRM interactions remained relatively stable between 2023 and 2025, while units sold increased in all three markets.
 
-| Market | Unit growth | Change in completed CRM interactions |
 Market: Germany
 - Unit Growth: +13.08%
 - Change in completed CRM interactions: -0.23%
@@ -233,7 +233,7 @@ This does not show whether CRM activity has an effect on sales. Other factors, s
 ## Project Structure
 
 ----------------------------------------------------------------------------------------------------------------
-
+```text
 models/
     staging/
         stg_sales_transactions.sql
@@ -258,7 +258,7 @@ tests/
 
 dbt_project.yml
 README.md
-
+```
 ----------------------------------------------------------------------------------------------------------------
 
 ## Possible Next Steps
@@ -270,4 +270,3 @@ Some areas could be extended if the solution were developed further:
 - Add monitoring for missing or unmatched master data.
 - Extend the CRM model to include CRM interactions without corresponding sales.
 - Investigate whether CRM activity has a delayed relationship with sales.
-
